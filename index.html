@@ -1,0 +1,3244 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Cooking Journal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", sans-serif;
+        background-color: #f8f5f0;
+        color: #333;
+      }
+
+      .hero {
+        background-image: url("./Assets/Cream Watercolor Illustration Cooking Journal Cover A4 Document (1).png");
+        background-size: cover;
+        background-position: center;
+        height: 100vh; /* Increase the height of the background */
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+
+      .title {
+        font-family: "Pacifico", cursive;
+      }
+
+      .dropdown:hover .dropdown-menu {
+        display: block;
+      }
+
+      .progress-bar {
+        height: 20px;
+        background-color: #f3f4f6;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .progress-bar-fill {
+        height: 100%;
+        background-color: #4caf50;
+        width: 0;
+        transition: width 0.5s;
+      }
+
+      @media print {
+        body * {
+          visibility: hidden;
+        }
+
+        .printable,
+        .printable * {
+          visibility: visible;
+        }
+
+        .printable {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+        }
+
+        .no-print {
+          display: none;
+        }
+      }
+
+      .card:hover {
+        transform: scale(1.05);
+        transition: transform 0.3s, background-color 0.3s;
+        background-color: #f0e5d8;
+      }
+    </style>
+  </head>
+  <body class="relative min-h-screen flex flex-col items-center">
+    <div class="hero">
+      <nav
+        class="w-full bg-transparent py-4 flex justify-center space-x-8 text-lg font-bold fixed top-0 bg-white shadow-md z-10"
+      >
+        <a class="hover:text-gray-700 hover:underline" href="#home">Home</a>
+        <a class="hover:text-gray-700 hover:underline" href="#about">About</a>
+        <div class="relative dropdown">
+          <a
+            class="hover:text-gray-700 hover:underline cursor-pointer"
+            href="#recipes"
+            >Recipes</a
+          >
+          <div
+            class="dropdown-menu absolute hidden bg-white shadow-lg mt-2 rounded-md"
+          >
+            <a class="block px-4 py-2 hover:bg-gray-100" href="#meals"
+              >Meals & Main Courses</a
+            >
+            <a class="block px-4 py-2 hover:bg-gray-100" href="#snacks"
+              >Snacks & Appetizers</a
+            >
+            <a class="block px-4 py-2 hover:bg-gray-100" href="#sweets"
+              >Sweets & Desserts</a
+            >
+            <a class="block px-4 py-2 hover:bg-gray-100" href="#beverages"
+              >Beverages</a
+            >
+            <a class="block px-4 py-2 hover:bg-gray-100" href="#dairy"
+              >Dairy & Bakery</a
+            >
+            <a class="block px-4 py-2 hover:bg-gray-100" href="#soups"
+              >Soups & Stews</a
+            >
+          </div>
+        </div>
+        <a class="hover:text-gray-700 hover:underline" href="#tips-tricks"
+          >Tips & Tricks</a
+        >
+        <a class="hover:text-gray-700 hover:underline" href="#contact"
+          >Contact</a
+        >
+      </nav>
+      <div class="text-center mt-24">
+        <h1 class="title text-6xl text-orange-500"></h1>
+        <h2 class="text-5xl text-red-500"></h2>
+        <div class="mt-4">
+          <span class="text-red-500 py-2 px-4 rounded-full text-lg"></span>
+        </div>
+      </div>
+    </div>
+
+    <section id="home" class="w-full py-16" style="background-color: #f8f5f0">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold mb-4">Home</h2>
+        <p>
+          Welcome to the Cooking Journal! Here you will find a collection of
+          delicious recipes, cooking tips, and tricks to make your culinary
+          journey enjoyable.
+        </p>
+      </div>
+    </section>
+
+    <section id="about" class="w-full py-16 bg-gray-100">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold mb-4">About</h2>
+        <p>
+          The Cooking Journal is a place where food enthusiasts can come
+          together to share their love for cooking. Our mission is to inspire
+          and educate home cooks with easy-to-follow recipes and helpful cooking
+          tips.
+        </p>
+        <p>
+          Welcome to [Your Website Name]! We’re passionate about bringing
+          delicious and easy-to-follow recipes to your kitchen. Whether you're a
+          beginner or an experienced chef, our step-by-step guides, interactive
+          features, and curated recipes will help you create amazing dishes with
+          confidence. Explore, cook, and enjoy!
+        </p>
+      </div>
+    </section>
+    <section id="recipes" class="w-full py-16">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold mb-4">Recipes</h2>
+        <p>
+          Explore our collection of recipes that range from quick and easy meals
+          to gourmet dishes. Whether you're a beginner or an experienced cook,
+          you'll find something to suit your taste.
+        </p>
+        <div id="meals" class="mt-8">
+          <h3 class="text-2xl font-semibold mb-2">Meals & Main Courses</h3>
+          <p>
+            Discover hearty and delicious main courses that will satisfy your
+            hunger and delight your taste buds.
+          </p>
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4"
+          >
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://storage.googleapis.com/a1aa/image/IqVQvx5h47kHDxoxcK5fHrGGsLtVgc3OC2IRLNkQslY.jpg"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Grilled Chicken</h4>
+                <p class="text-gray-700">
+                  A delicious grilled chicken recipe with a blend of spices and
+                  herbs.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/30911968/pexels-photo-30911968/free-photo-of-delicious-asian-noodle-dish-with-wine-and-book.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Pasta Primavera</h4>
+                <p class="text-gray-700">
+                  A fresh and healthy pasta dish with seasonal vegetables.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/2313686/pexels-photo-2313686.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Beef Stew</h4>
+                <p class="text-gray-700">
+                  A hearty beef stew with tender meat and flavorful vegetables.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/7964669/pexels-photo-7964669.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Vegetable Stir Fry</h4>
+                <p class="text-gray-700">
+                  A quick and easy vegetable stir fry with a savory sauce.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="snacks" class="mt-8">
+          <h3 class="text-2xl font-semibold mb-2">Snacks & Appetizers</h3>
+          <p>
+            Find a variety of snacks and appetizers that are perfect for any
+            occasion, from casual gatherings to formal events.
+          </p>
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4"
+          >
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://storage.googleapis.com/a1aa/image/_-oqSzmOnou_efuOgVbIyuP-NpYIujF1FEuewJ5S1cU.jpg"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Caesar Salad</h4>
+                <p class="text-gray-700">
+                  A delicious grilled chicken recipe with a blend of spices and
+                  herbs.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/6740849/pexels-photo-6740849.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Quinoa Bowls</h4>
+                <p class="text-gray-700">
+                  A fresh and healthy pasta dish with seasonal vegetables.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/15801068/pexels-photo-15801068/free-photo-of-nachos-with-topping-on-a-plate.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Nachos</h4>
+                <p class="text-gray-700">
+                  A hearty beef stew with tender meat and flavorful vegetables.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/1618898/pexels-photo-1618898.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Hummus</h4>
+                <p class="text-gray-700">
+                  A quick and easy vegetable stir fry with a savory sauce.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="sweets" class="mt-8">
+          <h3 class="text-2xl font-semibold mb-2">Sweets & Desserts</h3>
+          <p>
+            Indulge in our collection of sweet treats and desserts that are sure
+            to satisfy your sweet tooth.
+          </p>
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4"
+          >
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="	https://storage.googleapis.com/a1aa/image/LODz8RjJByCtxIcJj2Z9Gami-QdEeulGPWwrfxIbtSw.jpg"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Cakes & Pastries</h4>
+                <p class="text-gray-700">
+                  A delicious grilled chicken recipe with a blend of spices and
+                  herbs.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/5365960/pexels-photo-5365960.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Chocolates & Candies</h4>
+                <p class="text-gray-700">
+                  A fresh and healthy pasta dish with seasonal vegetables.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/28309088/pexels-photo-28309088/free-photo-of-ice-cream-cones-with-nuts-and-chocolate-on-a-wooden-table.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Ice Cream & Puddings</h4>
+                <p class="text-gray-700">
+                  A hearty beef stew with tender meat and flavorful vegetables.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/6062011/pexels-photo-6062011.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Cookies & Brownies</h4>
+                <p class="text-gray-700">
+                  A quick and easy vegetable stir fry with a savory sauce.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="beverages" class="mt-8">
+          <h3 class="text-2xl font-semibold mb-2">Beverages</h3>
+          <p>
+            Quench your thirst with our selection of refreshing beverages, from
+            smoothies to cocktails.
+          </p>
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4"
+          >
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://storage.googleapis.com/a1aa/image/AOCsdVyAT8Wzoeb4J9D5MsD3bo8LkXwD-AePleSqXyM.jpg"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Juices</h4>
+                <p class="text-gray-700">
+                  A delicious grilled chicken recipe with a blend of spices and
+                  herbs.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/414630/pexels-photo-414630.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Coffee</h4>
+                <p class="text-gray-700">
+                  A fresh and healthy pasta dish with seasonal vegetables.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/8755221/pexels-photo-8755221.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Mocktails</h4>
+                <p class="text-gray-700">
+                  A hearty beef stew with tender meat and flavorful vegetables.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/1476332/pexels-photo-1476332.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Milkshakes</h4>
+                <p class="text-gray-700">
+                  A quick and easy vegetable stir fry with a savory sauce.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="dairy" class="mt-8">
+          <h3 class="text-2xl font-semibold mb-2">Dairy & Bakery</h3>
+          <p>
+            Explore our dairy and bakery recipes, including homemade bread,
+            pastries, and dairy products.
+          </p>
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4"
+          >
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/3753488/pexels-photo-3753488.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Buns</h4>
+                <p class="text-gray-700">
+                  A delicious grilled chicken recipe with a blend of spices and
+                  herbs.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/1718383/pexels-photo-1718383.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Pretzels</h4>
+                <p class="text-gray-700">
+                  A fresh and healthy pasta dish with seasonal vegetables.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/128865/pexels-photo-128865.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Yogurt</h4>
+                <p class="text-gray-700">
+                  A hearty beef stew with tender meat and flavorful vegetables.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/30919066/pexels-photo-30919066/free-photo-of-delicious-chocolate-and-pistachio-covered-croissants.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Croissants</h4>
+                <p class="text-gray-700">
+                  A quick and easy vegetable stir fry with a savory sauce.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="soups" class="mt-8">
+          <h3 class="text-2xl font-semibold mb-2">Soups & Stews</h3>
+          <p>
+            Warm up with our comforting soups and stews, perfect for any season.
+          </p>
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4"
+          >
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://storage.googleapis.com/a1aa/image/nomwbiIEXLJzjokrx71sqUpQow0d5Mr5UZwSrjT8Sdg.jpg"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Tomato Soups</h4>
+                <p class="text-gray-700">
+                  A delicious grilled chicken recipe with a blend of spices and
+                  herbs.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/20443725/pexels-photo-20443725/free-photo-of-vegetables-in-pot.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Lentil</h4>
+                <p class="text-gray-700">
+                  A fresh and healthy pasta dish with seasonal vegetables.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/1618913/pexels-photo-1618913.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Clam Chowder</h4>
+                <p class="text-gray-700">
+                  A hearty beef stew with tender meat and flavorful vegetables.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden card">
+              <img
+                alt="Image of a delicious main course"
+                class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+                height="200"
+                src="https://images.pexels.com/photos/5338137/pexels-photo-5338137.jpeg?auto=compress&cs=tinysrgb&w=600"
+                width="300"
+              />
+              <div class="p-4">
+                <h4 class="text-xl font-bold mb-2">Chicken Noodle Soups</h4>
+                <p class="text-gray-700">
+                  A quick and easy vegetable stir fry with a savory sauce.
+                </p>
+                <button
+                  class="mt-2 bg-blue-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleIngredients('grilled-chicken-ingredients')"
+                >
+                  Show Ingredients
+                </button>
+                <div id="grilled-chicken-ingredients" class="hidden mt-2">
+                  <ul class="list-disc list-inside">
+                    <li>Chicken breasts</li>
+                    <li>Olive oil</li>
+                    <li>Garlic</li>
+                    <li>Rosemary</li>
+                    <li>Salt and pepper</li>
+                  </ul>
+                </div>
+                <button
+                  class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print"
+                  onclick="startCooking('grilled-chicken-steps')"
+                >
+                  Start Cooking
+                </button>
+                <button
+                  class="mt-2 bg-purple-500 text-white py-1 px-3 rounded no-print"
+                  onclick="toggleSteps('grilled-chicken-step')"
+                >
+                  Show Steps
+                </button>
+                <div id="grilled-chicken-steps" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                  <button
+                    class="mt-2 bg-yellow-500 text-white py-1 px-3 rounded no-print"
+                    onclick="nextStep()"
+                  >
+                    Next
+                  </button>
+                  <button
+                    id="stopButton"
+                    class="mt-2 bg-red-500 text-white py-1 px-3 rounded no-print"
+                    onclick="stopTimer()"
+                  >
+                    Stop
+                  </button>
+                  <button
+                    id="resumeButton"
+                    class="mt-2 bg-green-500 text-white py-1 px-3 rounded no-print hidden"
+                    onclick="resumeTimer()"
+                  >
+                    Resume
+                  </button>
+                </div>
+                <div id="grilled-chicken-step" class="hidden mt-2">
+                  <p class="font-bold">Preparation time: 20 minutes</p>
+                  <p class="font-bold">Serving size: 4 servings</p>
+                  <p class="mt-2 text-gray-700">
+                    Follow these steps to prepare the dish.
+                  </p>
+                  <ol class="list-decimal list-inside mt-2">
+                    <li>Preheat the grill to medium-high heat.</li>
+                    <li>
+                      Brush the chicken with olive oil and season with garlic,
+                      rosemary, salt, and pepper.
+                    </li>
+                    <li>
+                      Grill the chicken for 6-8 minutes on each side, or until
+                      fully cooked.
+                    </li>
+                    <li>
+                      Let the chicken rest for a few minutes before serving.
+                    </li>
+                  </ol>
+                </div>
+                <div class="progress-bar mt-4">
+                  <div class="progress-bar-fill"></div>
+                </div>
+                <div class="mt-4">
+                  <span id="timer" class="text-lg font-bold"></span>
+                </div>
+                <button
+                  class="mt-2 bg-gray-500 text-white py-1 px-3 rounded no-print"
+                  onclick="printRecipe(this)"
+                >
+                  Print Recipe
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="tips-tricks" class="w-full py-16 bg-gray-100">
+      <div class="container mx-auto px-4">
+        <div>
+          <h2 class="text-3xl font-bold mb-4">Tips & Tricks</h2>
+          <p>
+            Discover useful tips and tricks to enhance your cooking skills. From
+            kitchen hacks to ingredient substitutions, we've got you covered.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div id="card1" class="bg-white p-6 rounded-lg shadow-lg">
+            <h2 class="text-lg font-bold text-blue-600 flex items-center">
+              <i class="fas fa-lightbulb mr-2"></i> General Cooking Tips
+            </h2>
+            <ul class="mt-2 space-y-2">
+              <li class="bg-gray-100 p-2 rounded">
+                <strong>Read the Recipe First</strong> - Avoid surprises by
+                understanding the steps beforehand.
+              </li>
+              <li class="bg-gray-100 p-2 rounded">
+                <strong>Prep Ingredients Before Cooking</strong> - Chop,
+                measure, and arrange everything first.
+              </li>
+              <li class="bg-gray-100 p-2 rounded">
+                <strong>Taste as You Cook</strong> - Adjust seasoning gradually.
+              </li>
+              <li class="bg-gray-100 p-2 rounded">
+                <strong>Don't Overcrowd the Pan</strong> - Helps in even
+                cooking.
+              </li>
+            </ul>
+            <button
+              class="mt-4 bg-green-500 text-white py-2 px-4 rounded"
+              onclick="printCard('card1')"
+            >
+              Print
+            </button>
+          </div>
+          <div id="card2" class="bg-white p-6 rounded-lg shadow-lg">
+            <h2 class="text-lg font-bold text-orange-600 flex items-center">
+              <i class="fas fa-cookie-bite mr-2"></i> Baking Tricks
+            </h2>
+            <ul class="mt-2 space-y-2">
+              <li class="bg-gray-100 p-2 rounded">
+                <strong>Measure Accurately</strong> - Baking is science;
+                precision matters.
+              </li>
+              <li class="bg-gray-100 p-2 rounded">
+                <strong>Room Temperature Ingredients</strong> - Ensures even
+                mixing and texture.
+              </li>
+              <li class="bg-gray-100 p-2 rounded">
+                <strong>Fluffier Pancakes</strong> - Let the batter rest for
+                5-10 minutes before cooking.
+              </li>
+            </ul>
+            <button
+              class="mt-4 bg-green-500 text-white py-2 px-4 rounded"
+              onclick="printCard('card2')"
+            >
+              Print
+            </button>
+          </div>
+          <div id="card3" class="bg-white p-6 rounded-lg shadow-lg">
+            <h2 class="text-lg font-bold text-pink-600 flex items-center">
+              <i class="fas fa-heart mr-2"></i> Kitchen Hacks
+            </h2>
+            <ul class="mt-2 space-y-2">
+              <li class="bg-gray-100 p-2 rounded">
+                <strong>Clean as You Go</strong> - Saves time and keeps things
+                organized.
+              </li>
+              <li class="bg-gray-100 p-2 rounded">
+                <strong>Lemon + Salt for Cutting Boards</strong> - Removes odors
+                naturally.
+              </li>
+              <li class="bg-gray-100 p-2 rounded">
+                <strong>Use Vinegar for Stubborn Stains</strong> - Cleans burnt
+                pans and countertops effectively.
+              </li>
+            </ul>
+            <button
+              class="mt-4 bg-green-500 text-white py-2 px-4 rounded"
+              onclick="printCard('card3')"
+            >
+              Print
+            </button>
+          </div>
+        </div>
+        <button class="mt-4 bg-green-500 text-white py-2 px-4 rounded">
+          <a href="HTMLPage1.html" target="_blank">View More</a>
+        </button>
+      </div>
+    </section>
+    <section id="contact" class="w-full py-16">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold mb-4">Contact Us</h2>
+        <p></p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <h3 class="text-2xl font-bold">About us</h3>
+            <p class="text-lg mt-2">
+              If you have any questions or feedback, feel free to reach out to
+              us. We'd love to hear from you! We'd love to hear from you!
+              Whether you have a question, feedback, or just want to share your
+              cooking experience, feel free to reach out to us.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold">Address & Contact Info</h3>
+            <p class="text-lg mt-2">Bhubaneswar, Odisha, 751029, India</p>
+            <p class="text-lg mt-2">
+              Email: <a href="mailto:email@example.com]">demoemail@gmail.com</a>
+            </p>
+            <p class="text-lg mt-2">Phone: 123-456-7890</p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold">Social Media</h3>
+            <div class="flex space-x-4 mt-2">
+              <a
+                class="text-2xl hover:text-gray-400 transition duration-300"
+                href="#"
+                ><i class="fab fa-youtube"></i
+              ></a>
+              <a
+                class="text-2xl hover:text-gray-400 transition duration-300"
+                href="#"
+                ><i class="fa fa-globe"></i
+              ></a>
+              <a
+                class="text-2xl hover:text-gray-400 transition duration-300"
+                href="#"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a
+                class="text-2xl hover:text-gray-400 transition duration-300"
+                href="#"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a
+                class="text-2xl hover:text-gray-400 transition duration-300"
+                href="#"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a
+                class="text-2xl hover:text-gray-400 transition duration-300"
+                href="#"
+                ><i class="fab fa-linkedin"></i
+              ></a>
+              <a
+                class="text-2xl hover:text-gray-400 transition duration-300"
+                href="#"
+                ><i class="fab fa-github"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      let currentStep = 0;
+      let steps = [];
+      let timerInterval;
+      let totalTime = 20 * 60; // 20 minutes in seconds
+      let remainingTime = totalTime;
+
+      function toggleIngredients(id) {
+        closeAllSections();
+        const ingredients = document.getElementById(id);
+        ingredients.classList.toggle("hidden");
+      }
+
+      function startCooking(id) {
+        closeAllSections();
+        steps = document.querySelectorAll(`#${id} ol li`);
+        currentStep = 0;
+        highlightStep();
+        document.getElementById(id).classList.remove("hidden");
+        startTimer();
+      }
+
+      function toggleSteps(id) {
+        closeAllSections();
+        const step = document.getElementById(id);
+        step.classList.toggle("hidden");
+      }
+
+      function closeAllSections() {
+        const allSections = document.querySelectorAll(
+          '.card div[id$="-ingredients"], .card div[id$="-steps"], .card div[id$="-step"]'
+        );
+        allSections.forEach((section) => section.classList.add("hidden"));
+      }
+
+      function highlightStep() {
+        steps.forEach((step, index) => {
+          if (index === currentStep) {
+            step.classList.add("bg-yellow-200");
+          } else {
+            step.classList.remove("bg-yellow-200");
+          }
+        });
+        updateProgressBar();
+      }
+
+      function nextStep() {
+        if (currentStep < steps.length - 1) {
+          currentStep++;
+          highlightStep();
+        }
+      }
+
+      function updateProgressBar() {
+        const progressBarFill = document.querySelector(".progress-bar-fill");
+        const progress = ((currentStep + 1) / steps.length) * 100;
+        progressBarFill.style.width = `${progress}%`;
+      }
+
+      function startTimer() {
+        const timerElement = document.getElementById("timer");
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          if (remainingTime <= 0) {
+            clearInterval(timerInterval);
+            timerElement.textContent = "Time is up!";
+          } else {
+            remainingTime--;
+            const minutes = Math.floor(remainingTime / 60);
+            const seconds = remainingTime % 60;
+            timerElement.textContent = `${minutes}:${
+              seconds < 10 ? "0" : ""
+            }${seconds}`;
+          }
+        }, 1000);
+      }
+
+      function stopTimer() {
+        clearInterval(timerInterval);
+        document.getElementById("stopButton").classList.add("hidden");
+        document.getElementById("resumeButton").classList.remove("hidden");
+      }
+
+      function resumeTimer() {
+        startTimer();
+        document.getElementById("stopButton").classList.remove("hidden");
+        document.getElementById("resumeButton").classList.add("hidden");
+      }
+
+      function printRecipe(button) {
+        const card = button.closest(".card");
+        card.classList.add("printable");
+        const ingredients = card.querySelector("#grilled-chicken-ingredients");
+        const steps = card.querySelector("#grilled-chicken-steps");
+        if (ingredients) ingredients.classList.remove("hidden");
+        if (steps) steps.classList.remove("hidden");
+        window.print();
+        card.classList.remove("printable");
+        if (ingredients) ingredients.classList.add("hidden");
+        if (steps) steps.classList.add("hidden");
+      }
+    </script>
+    <script>
+      function printCard(cardId) {
+        var card = document.getElementById(cardId);
+        var printContents = card.innerHTML;
+        var originalContents = document.body.innerHTML;
+        document.body.innerHTML = `
+               <section id="tips-tricks" class="w-full py-16 bg-gray-100">
+                <div class="container mx-auto px-4">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-4">Tips & Tricks</h2>
+                        <p>Discover useful tips and tricks to enhance your cooking skills. From kitchen hacks to ingredient substitutions, we've got you covered.</p>
+                    </div>
+                    <div>${printContents}</div>
+                </div>
+                <section>
+            `;
+        window.print();
+        document.body.innerHTML = originalContents;
+      }
+    </script>
+  </body>
+</html>
